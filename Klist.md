@@ -1,6 +1,6 @@
 ## Example usage:
-typedef struct {
-	int a, b, c;
+	typedef struct {
+		int a, b, c;
 	} MyStruct;
 	#define MyStructFreer(x) free(x->data)
 	KLIST_INIT(lms, MyStruct, MyStructFreer);
