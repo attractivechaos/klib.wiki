@@ -1,17 +1,26 @@
 ## Example usage:
-	typedef struct {
-		int a, b, c;
-	} MyStruct;
-	#define MyStructFreer(x) free(x->data)
-	KLIST_INIT(lms, MyStruct, MyStructFreer);
-	klist_t(lms) myList = kl_init(lms);
-	MyStruct *a, *b, *c;
-	a = calloc(1, sizeof(MyStruct));
-	b = calloc(1, sizeof(MyStruct));
-	*kl_pushp(lms, myList) = a;
-	*kl_pushp(lms, myList) = b;
-	kl_shift(lms, myList, &c);
-	kl_destroy(lms, myList);
+``` c
+typedef struct {
+    int a, b, c;
+} MyStruct;
+
+#define MyStructFreer(x) free(x->data)
+
+KLIST_INIT(lms, MyStruct, MyStructFreer);
+
+klist_t(lms) myList = kl_init(lms);
+
+MyStruct *a, *b, *c;
+a = calloc(1, sizeof(MyStruct));
+b = calloc(1, sizeof(MyStruct));
+
+*kl_pushp(lms, myList) = a;
+*kl_pushp(lms, myList) = b;
+
+kl_shift(lms, myList, &c);
+
+kl_destroy(lms, myList);
+```
 
 ## Initialisation:
 	KLISTINIT(name, kltype_t, kmpfree_t)
@@ -24,18 +33,24 @@
 	creates a mempool for the iterator structs: KMEMPOOL_INIT(name, kl1##name, kmpfreet) 
 
 ## The structures
-	kliter_t(name) = // The struct for a single item in the list
-	struct __kl1##name {
-	kltypet data; // The data at this point in the list
-	struct __kl1##name *next; // The next point
-	};
+``` c
+kliter_t(name) = // The struct for a single item in the list
 
-	klistt(name) = // The actual list structure
-	typedef struct {
-	kl1##name head, *tail; // First and last in the list
-	kmp##name##_t *mp; // The mempool
-	size_t size; // Number of items in the list for your reference
-	} kl##name##_t;
+struct __kl1##name {
+    kltypet data;             // The data at this point in the list
+    struct __kl1##name *next; // The next point
+};
+```
+
+``` c
+klistt(name) = // The actual list structure
+
+typedef struct {
+    kl1##name head, *tail; // First and last in the list
+    kmp##name##_t *mp; // The mempool
+    size_t size; // Number of items in the list for your reference
+} kl##name##_t;
+```
 
 ## The macros
 	kl_init(name) 
